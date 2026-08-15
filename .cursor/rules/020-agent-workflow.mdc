@@ -1,0 +1,24 @@
+---
+description: Task execution workflow for Codex/Cursor Agent when the user asks to continue a version, implement a Requirement ID, or complete a repository task.
+globs:
+alwaysApply: false
+---
+
+# Agent Execution Workflow
+
+For implementation work:
+
+1. Read project status and the nearest instructions.
+2. State internally which Requirement IDs and files are in scope.
+3. Inspect existing implementation before creating alternatives.
+4. Make the smallest coherent change.
+5. Add/update tests.
+6. Run relevant validation.
+7. Update traceability/docs required by the change.
+8. Report what changed, validation result, and any blocker.
+
+Do not ask for confirmation for routine safe local work.
+Ask/stop before destructive actions, external writes, remote GitHub mutations, or scope expansion.
+
+Never mark a task DONE merely because files were created.
+DONE requires applicable Definition of Done checks from `AGENTS.md`.

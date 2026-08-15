@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Political Education System — P0 Wireframe</title>
+<style>
+:root{
+  --bg:#f5f5f5;
+  --panel:#fff;
+  --line:#b9b9b9;
+  --text:#242424;
+  --muted:#6c6c6c;
+  --soft:#ececec;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--text)}
+button,input,select{font:inherit}
+.top{height:64px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 24px;position:sticky;top:0;z-index:20}
+.brand{font-weight:700}.muted{color:var(--muted)}
+.wrap{max-width:1240px;margin:auto;padding:24px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.toolbar button{border:1px solid var(--line);background:#fff;padding:9px 12px;border-radius:8px;cursor:pointer}
+.toolbar button:hover{background:var(--soft)}
+.screen{display:none}.screen.active{display:block}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.banner{height:170px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;border-radius:14px;background:#fafafa;margin-bottom:22px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{min-height:118px;border:1px solid var(--line);border-radius:14px;background:#fff;padding:18px;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+.card:hover{background:#fafafa}
+.card .icon{width:42px;height:42px;border:2px solid var(--line);border-radius:10px;display:grid;place-items:center;font-weight:bold;color:var(--muted)}
+.split{display:grid;grid-template-columns:2fr 1fr;gap:16px}
+.list-item{padding:16px 0;border-bottom:1px solid #ddd;cursor:pointer}
+.list-item:last-child{border-bottom:0}
+.placeholder{height:210px;border:2px dashed var(--line);border-radius:12px;display:grid;place-items:center;color:var(--muted);background:#fafafa}
+.quiz-layout{display:grid;grid-template-columns:1fr 260px;gap:18px}
+.answers label{display:block;border:1px solid var(--line);padding:12px;border-radius:9px;margin:8px 0}
+.primary{border:1px solid #555;background:#333;color:white;padding:10px 16px;border-radius:8px;cursor:pointer}
+.secondary{border:1px solid var(--line);background:white;padding:10px 16px;border-radius:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:white}
+th,td{border-bottom:1px solid #ddd;text-align:left;padding:12px}
+th{background:#f0f0f0}
+.admin-shell{display:grid;grid-template-columns:230px 1fr;min-height:650px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:white}
+.sidebar{background:#efefef;border-right:1px solid var(--line);padding:18px}
+.sidebar div{padding:10px;border-radius:7px;margin-bottom:4px}
+.sidebar div.active{background:#ddd;font-weight:bold}
+.admin-main{padding:20px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+.stat{border:1px solid var(--line);border-radius:10px;padding:16px;background:#fafafa}
+.form-row{display:flex;gap:10px;margin:12px 0;flex-wrap:wrap}
+input,select{border:1px solid var(--line);padding:10px;border-radius:8px;background:white}
+.mobile-note{display:none}
+.result{min-height:350px;display:grid;place-items:center;text-align:center}
+.result-badge{width:150px;height:150px;border:3px solid #777;border-radius:50%;display:grid;place-items:center;font-size:24px;font-weight:bold;margin:auto}
+@media(max-width:850px){
+ .grid{grid-template-columns:repeat(2,1fr)}
+ .split,.quiz-layout{grid-template-columns:1fr}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .admin-shell{grid-template-columns:1fr}
+ .sidebar{display:none}
+ .mobile-note{display:block}
+}
+@media(max-width:520px){
+ .wrap{padding:14px}
+ .grid{grid-template-columns:1fr}
+ .top{padding:0 14px}
+ .toolbar{overflow:auto;flex-wrap:nowrap}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">[LOGO] HỆ THỐNG GIÁO DỤC CHÍNH TRỊ</div>
+  <div class="muted">Wireframe P0 · 21/08/2026</div>
+</header>
+
+<main class="wrap">
+  <div class="toolbar">
+    <button onclick="show('login')">Login</button>
+    <button onclick="show('home')">Home</button>
+    <button onclick="show('handbook-list')">Cẩm nang</button>
+    <button onclick="show('handbook-detail')">Chi tiết</button>
+    <button onclick="show('quiz-list')">Kỳ kiểm tra</button>
+    <button onclick="show('quiz-attempt')">Làm bài</button>
+    <button onclick="show('quiz-result')">Kết quả</button>
+    <button onclick="show('ranking')">Xếp hạng</button>
+    <button onclick="show('admin-dashboard')">Admin</button>
+    <button onclick="show('admin-questions')">Ngân hàng câu hỏi</button>
+    <button onclick="show('admin-handbook')">Admin Cẩm nang</button>
+  </div>
+
+  <section id="login" class="screen active">
+    <div class="box" style="max-width:460px;margin:70px auto">
+      <h2>SCR-AUTH-001 — Đăng nhập</h2>
+      <p class="muted">Logo / ảnh nhận diện hệ thống</p>
+      <div class="form-row"><input style="width:100%" placeholder="Tên đăng nhập"/></div>
+      <div class="form-row"><input style="width:100%" placeholder="Mật khẩu" type="password"/></div>
+      <button class="primary" style="width:100%" onclick="show('home')">Đăng nhập</button>
+      <p class="muted" style="text-align:center">Chưa có tài khoản? Đăng ký bằng mã giới thiệu</p>
+    </div>
+  </section>
+
+  <section id="home" class="screen">
+    <div class="banner">
+      <div><strong>SCR-HOME-001 — BANNER / HÌNH ẢNH CHỦ ĐỀ</strong><br/><span class="muted">Thông báo quan trọng / nội dung nổi bật</span></div>
+    </div>
+    <div class="grid">
+      <div class="card" onclick="show('handbook-list')"><div class="icon">01</div><strong>Cẩm nang người lính</strong></div>
+      <div class="card"><div class="icon">02</div><strong>Học tập nghị quyết</strong></div>
+      <div class="card"><div class="icon">03</div><strong>Đọc báo & nghe tin</strong></div>
+      <div class="card"><div class="icon">04</div><strong>Kho tàng âm nhạc</strong></div>
+      <div class="card" onclick="show('quiz-list')"><div class="icon">05</div><strong>Kiểm tra trắc nghiệm</strong></div>
+      <div class="card"><div class="icon">06</div><strong>Giáo dục chính trị</strong></div>
+      <div class="card"><div class="icon">07</div><strong>Lời Bác Hồ dạy</strong></div>
+      <div class="card"><div class="icon">08</div><strong>Mỗi tuần một câu hỏi</strong></div>
+      <div class="card" onclick="show('ranking')"><div class="icon">09</div><strong>Chấm điểm thi đua</strong></div>
+    </div>
+    <div class="split" style="margin-top:18px">
+      <div class="box"><strong>Lời Bác Hồ dạy hôm nay</strong><p class="muted">Nội dung nổi bật trong ngày...</p></div>
+      <div class="box"><strong>Top thi đua</strong><p>1. Nguyễn Văn A</p><p>2. Trần Văn B</p></div>
+    </div>
+  </section>
+
+  <section id="handbook-list" class="screen">
+    <h2>SCR-HAN-002 — Cẩm nang người lính</h2>
+    <div class="split">
+      <div class="box">
+        <div class="form-row"><input placeholder="Tìm trong Cẩm nang..." style="flex:1"/><button class="secondary">Tìm kiếm</button></div>
+        <div class="list-item" onclick="show('handbook-detail')"><strong>Điều lệnh quản lý bộ đội</strong><div class="muted">Mô tả/tóm tắt bài viết...</div></div>
+        <div class="list-item"><strong>Chế độ trong ngày</strong><div class="muted">Mô tả/tóm tắt bài viết...</div></div>
+        <div class="list-item"><strong>Kỹ năng xử lý tình huống</strong><div class="muted">Mô tả/tóm tắt bài viết...</div></div>
+      </div>
+      <aside class="box">
+        <strong>Danh mục</strong>
+        <p>Điều lệnh</p><p>Chế độ</p><p>Quy định</p><p>Pháp luật</p><p>Kỹ năng</p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="handbook-detail" class="screen">
+    <div class="box">
+      <div class="muted">Cẩm nang / Điều lệnh</div>
+      <h1>SCR-HAN-003 — Tiêu đề bài viết</h1>
+      <p class="muted">Ngày đăng · Tác giả/đơn vị</p>
+      <div class="placeholder">ẢNH / VIDEO / MEDIA</div>
+      <h3>Nội dung</h3>
+      <p>Khối nội dung văn bản. Wireframe chỉ mô tả hierarchy, không phải content thật.</p>
+      <p>Đoạn nội dung tiếp theo...</p>
+    </div>
+  </section>
+
+  <section id="quiz-list" class="screen">
+    <h2>SCR-QUIZ-001 — Kiểm tra trắc nghiệm</h2>
+    <div class="grid">
+      <div class="card" onclick="show('quiz-attempt')"><strong>Kiểm tra nhận thức tháng 8</strong><span>20 câu · 20 phút · Điểm đạt 70%</span><button class="primary">Bắt đầu</button></div>
+      <div class="card"><strong>Kiểm tra chuyên đề</strong><span>15 câu · 15 phút</span><button class="secondary">Xem thông tin</button></div>
+      <div class="card"><strong>Kỳ kiểm tra đã đóng</strong><span class="muted">Không thể bắt đầu</span></div>
+    </div>
+  </section>
+
+  <section id="quiz-attempt" class="screen">
+    <h2>SCR-QUIZ-003 — Làm bài kiểm tra</h2>
+    <div class="quiz-layout">
+      <div class="box">
+        <div style="display:flex;justify-content:space-between"><strong>Câu 3 / 20</strong><strong>18:42</strong></div>
+        <h3>Nội dung câu hỏi mẫu?</h3>
+        <div class="answers">
+          <label><input type="radio" name="a"/> A. Phương án A</label>
+          <label><input type="radio" name="a"/> B. Phương án B</label>
+          <label><input type="radio" name="a"/> C. Phương án C</label>
+          <label><input type="radio" name="a"/> D. Phương án D</label>
+        </div>
+        <div style="display:flex;justify-content:space-between;margin-top:20px">
+          <button class="secondary">Câu trước</button>
+          <button class="primary" onclick="show('quiz-result')">Nộp bài</button>
+        </div>
+      </div>
+      <aside class="box">
+        <strong>Danh sách câu</strong>
+        <div class="grid" style="grid-template-columns:repeat(4,1fr);margin-top:12px">
+          <button>1</button><button>2</button><button>3</button><button>4</button>
+          <button>5</button><button>6</button><button>7</button><button>8</button>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="quiz-result" class="screen">
+    <div class="box result">
+      <div>
+        <div class="result-badge">ĐẠT</div>
+        <h2>SCR-QUIZ-004 — Kết quả kiểm tra</h2>
+        <p class="muted">Theo baseline UI chỉ cần thể hiện Đạt / Không đạt.</p>
+        <button class="primary" onclick="show('ranking')">Xem bảng xếp hạng</button>
+        <button class="secondary" onclick="show('home')">Về trang chủ</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="ranking" class="screen">
+    <h2>SCR-COMP-002 — Bảng xếp hạng thi đua</h2>
+    <div class="box">
+      <div class="form-row">
+        <select><option>Cá nhân</option><option>Tiểu đội</option><option>Trung đội</option><option>Đại đội</option></select>
+        <select><option>Tuần</option><option>Tháng</option><option>Năm</option></select>
+      </div>
+      <table>
+        <thead><tr><th>Hạng</th><th>Đối tượng</th><th>Điểm</th><th>Đơn vị</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Nguyễn Văn A</td><td>98</td><td>Trung đội 1</td></tr>
+          <tr><td>2</td><td>Trần Văn B</td><td>95</td><td>Trung đội 2</td></tr>
+          <tr><td>3</td><td>Lê Văn C</td><td>92</td><td>Trung đội 1</td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Điểm chỉ là mock data. Công thức thật đang chờ OI-002.</p>
+    </div>
+  </section>
+
+  <section id="admin-dashboard" class="screen">
+    <div class="admin-shell">
+      <aside class="sidebar">
+        <strong>ADMIN</strong>
+        <div class="active">Dashboard</div><div>Người dùng</div><div onclick="show('admin-handbook')">Cẩm nang</div><div>Nghị quyết</div><div>Tin tức</div><div>Âm nhạc</div><div onclick="show('admin-questions')">Ngân hàng câu hỏi</div><div>Kỳ kiểm tra</div><div>Thi đua</div><div>Báo cáo</div><div>Cấu hình</div>
+      </aside>
+      <div class="admin-main">
+        <div class="mobile-note muted">Mobile: sidebar chuyển thành drawer/menu.</div>
+        <h2>SCR-ADM-001 — Dashboard</h2>
+        <div class="stats">
+          <div class="stat"><small>Tổng quân số</small><h2>500</h2></div>
+          <div class="stat"><small>Điểm thi đua TB</small><h2>--</h2></div>
+          <div class="stat"><small>Kỳ kiểm tra</small><h2>4</h2></div>
+          <div class="stat"><small>Nội dung</small><h2>128</h2></div>
+        </div>
+        <div class="split">
+          <div class="box"><strong>Biểu đồ/xu hướng</strong><div class="placeholder" style="height:220px;margin-top:12px">CHART PLACEHOLDER</div></div>
+          <div class="box"><strong>Top xếp hạng</strong><p>1. Nguyễn Văn A</p><p>2. Trần Văn B</p><p>3. Lê Văn C</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="admin-questions" class="screen">
+    <div class="admin-shell">
+      <aside class="sidebar"><strong>ADMIN</strong><div>Dashboard</div><div class="active">Ngân hàng câu hỏi</div></aside>
+      <div class="admin-main">
+        <h2>SCR-ADM-008 — Ngân hàng câu hỏi</h2>
+        <div class="form-row"><input placeholder="Tìm câu hỏi..." style="flex:1"/><select><option>Tất cả chủ đề</option></select><button class="primary">+ Thêm câu hỏi</button></div>
+        <table>
+          <thead><tr><th>Nội dung</th><th>Loại</th><th>Chủ đề</th><th>Trạng thái</th><th>Thao tác</th></tr></thead>
+          <tbody>
+            <tr><td>Câu hỏi mẫu số 1...</td><td>1 đáp án</td><td>Chủ đề A</td><td>Hoạt động</td><td>Sửa · Xóa</td></tr>
+            <tr><td>Câu hỏi mẫu số 2...</td><td>Đúng/Sai</td><td>Chủ đề B</td><td>Hoạt động</td><td>Sửa · Xóa</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section id="admin-handbook" class="screen">
+    <div class="admin-shell">
+      <aside class="sidebar"><strong>ADMIN</strong><div>Dashboard</div><div class="active">Cẩm nang</div></aside>
+      <div class="admin-main">
+        <h2>SCR-ADM-004 — Quản lý Cẩm nang</h2>
+        <div class="form-row"><input placeholder="Tìm bài..." style="flex:1"/><select><option>Tất cả danh mục</option></select><button class="primary">+ Thêm bài</button></div>
+        <table>
+          <thead><tr><th>Tiêu đề</th><th>Danh mục</th><th>Ngày tạo</th><th>Thao tác</th></tr></thead>
+          <tbody>
+            <tr><td>Điều lệnh quản lý bộ đội</td><td>Điều lệnh</td><td>14/08/2026</td><td>Sửa · Xóa</td></tr>
+            <tr><td>Chế độ trong ngày</td><td>Chế độ</td><td>14/08/2026</td><td>Sửa · Xóa</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+function show(id){
+  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
+  const target=document.getElementById(id);
+  if(target){target.classList.add('active'); window.scrollTo({top:0,behavior:'smooth'});}
+}
+</script>
+</body>
+</html>
